@@ -214,7 +214,7 @@ def _impl(ctx):
             flag_set(
                 actions = _all_compile_actions,
                 flag_groups = [
-                    flag_group(flags = ["-isystem " + include.path for include in ctx.files.include_path]),
+                    flag_group(flags = [f for include in ctx.files.include_path for f in ["-isystem", include.path]]),
                     flag_group(flags = ctx.attr.copts + default_compiler_flags),
                 ],
             ),
